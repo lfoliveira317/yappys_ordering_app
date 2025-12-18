@@ -4,13 +4,16 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { OrderProvider } from "./contexts/OrderContext";
 import Home from "./pages/Home";
+import Admin from "./pages/Admin";
 
 
 function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/admin"} component={Admin} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
@@ -30,10 +33,12 @@ function App() {
         defaultTheme="light"
         // switchable
       >
+        <OrderProvider>
         <TooltipProvider>
           <Toaster />
           <Router />
         </TooltipProvider>
+        </OrderProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );
