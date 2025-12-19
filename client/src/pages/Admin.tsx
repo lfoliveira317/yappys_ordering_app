@@ -45,6 +45,15 @@ export default function Admin() {
                 <div className="text-xl font-bold leading-tight">
                   {order.item}
                 </div>
+                {order.modifiers && order.modifiers.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mt-1">
+                    {order.modifiers.map((mod, idx) => (
+                      <span key={idx} className="bg-yellow-300 text-black text-xs font-bold px-2 py-1 border border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                        + {mod.toUpperCase()}
+                      </span>
+                    ))}
+                  </div>
+                )}
                 
                 <Button 
                   onClick={() => handleComplete(order.id)}

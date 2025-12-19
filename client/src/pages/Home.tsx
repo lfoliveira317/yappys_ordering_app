@@ -1,4 +1,5 @@
 import { MenuCard } from "@/components/MenuCard";
+import { CustomizeDialog } from "@/components/CustomizeDialog";
 import { useState } from "react";
 import { useOrders } from "@/contexts/OrderContext";
 import { toast } from "sonner";
@@ -36,21 +37,24 @@ const MENU_ITEMS = [
 ];
 
 export default function Home() {
-  const [ordering, setOrdering] = useState<number | null>(null);
+  const [selectedItem, setSelectedItem] = useState<typeof MENU_ITEMS[0] | null>(null);
   const { addOrder } = useOrders();
 
-  const handleOrder = (item: typeof MENU_ITEMS[0]) => {
-    setOrdering(item.id);
+  const handleOrderClick = (item: typeof MENU_ITEMS[0]) => {
+    setSelectedItem(item);
+  };
+
+  const handleConfirmOrder = (modifiers: string[], finalPrice: number) => {
+    if (!selectedItem) return;
+
+    addOrder(selectedItem.name, finalPrice, modifiers);
     
-    // Simulate API call
-    setTimeout(() => {
-      addOrder(item.name, item.price);
-      setOrdering(null);
-      toast.success(`Ordered 1x ${item.name}!`, {
-        className: "border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rounded-none font-bold bg-yellow-400 text-black",
-        duration: 3000,
-      });
-    }, 500);
+    toast.success(`Ordered 1x ${selectedItem.name}!`, {
+      className: "border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rounded-none font-bold bg-yellow-400 text-black",
+      duration: 3000,
+    });
+    
+    setSelectedItem(null);
   };
 
   return (
@@ -89,9 +93,19 @@ export default function Home() {
               description={item.description}
               price={item.price}
               isPopular={item.isPopular}
-              onOrder={() => handleOrder(item)}
+              onOrder={() => handleOrderClick(item)}
             />
           ))}
+
+        {selectedItem && (
+          <CustomizeDialog
+            isOpen={!!selectedItem}
+            onClose={() => setSelectedItem(null)}
+            onConfirm={handleConfirmOrder}
+            itemName={selectedItem.name}
+            basePrice={selectedItem.price}
+          />
+        )}
         </div>
       </main>
       

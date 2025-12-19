@@ -5,6 +5,7 @@ import { nanoid } from "nanoid";
 export interface Order {
   id: string;
   item: string;
+  modifiers?: string[];
   price: number;
   timestamp: number;
   status: "pending" | "completed";
@@ -12,7 +13,7 @@ export interface Order {
 
 interface OrderContextType {
   orders: Order[];
-  addOrder: (item: string, price: number) => void;
+  addOrder: (item: string, price: number, modifiers?: string[]) => void;
   completeOrder: (id: string) => void;
   pendingCount: number;
 }
@@ -47,10 +48,11 @@ export function OrderProvider({ children }: { children: ReactNode }) {
     // though React state handles that. This is mostly for cross-tab.
   }, [orders]);
 
-  const addOrder = (item: string, price: number) => {
+  const addOrder = (item: string, price: number, modifiers: string[] = []) => {
     const newOrder: Order = {
       id: nanoid(4).toUpperCase(), // Short ID like a ticket
       item,
+      modifiers,
       price,
       timestamp: Date.now(),
       status: "pending",

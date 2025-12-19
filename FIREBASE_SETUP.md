@@ -62,6 +62,7 @@ import { ref, onValue, push, remove, set } from "firebase/database";
 export interface Order {
   id: string;
   item: string;
+  modifiers?: string[];
   price: number;
   timestamp: number;
   status: "pending" | "completed";
@@ -101,11 +102,12 @@ export function OrderProvider({ children }: { children: ReactNode }) {
     return () => unsubscribe();
   }, []);
 
-  const addOrder = (item: string, price: number) => {
+  const addOrder = (item: string, price: number, modifiers: string[] = []) => {
     const ordersRef = ref(db, 'orders');
     const newOrderRef = push(ordersRef);
     set(newOrderRef, {
       item,
+      modifiers,
       price,
       timestamp: Date.now(),
       status: "pending"
