@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "The Yappy Brew",
+    "description": "Our signature house blend. Strong, nutty, and wakes you up faster than a bark.",
+    "price": 4,
+    "isPopular": true
+  },
+  {
+    "id": 2,
+    "name": "Zoomie Latte",
+    "description": "Espresso with steamed oat milk. Guaranteed to give you the zoomies.",
+    "price": 6,
+    "isPopular": false
+  },
+  {
+    "id": 3,
+    "name": "Puppaccino (Human)",
+    "description": "Vanilla bean frappe with whipped cream. Sweet, cold, and delicious.",
+    "price": 7,
+    "isPopular": true
+  },
+  {
+    "id": 4,
+    "name": "Bark Roast (Dark)",
+    "description": "Single-origin dark roast. Smoky, bold, and serious.",
+    "price": 5,
+    "isPopular": false
+  }
+]

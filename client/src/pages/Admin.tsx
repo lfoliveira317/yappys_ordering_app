@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { useOrders } from "@/contexts/OrderContext";
 import { toast } from "sonner";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { MenuManager } from "@/components/MenuManager";
 
 export default function Admin() {
   const { orders, completeOrder, pendingCount } = useOrders();
@@ -28,6 +30,23 @@ export default function Admin() {
       </header>
 
       <main className="container mx-auto px-4 pt-6 max-w-md">
+        <Tabs defaultValue="orders" className="w-full">
+          <TabsList className="grid w-full grid-cols-2 mb-6 bg-transparent p-0 gap-2">
+            <TabsTrigger 
+              value="orders" 
+              className="border-2 border-black rounded-none data-[state=active]:bg-black data-[state=active]:text-white font-bold uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] data-[state=active]:shadow-none data-[state=active]:translate-x-[2px] data-[state=active]:translate-y-[2px] transition-all"
+            >
+              Orders
+            </TabsTrigger>
+            <TabsTrigger 
+              value="menu" 
+              className="border-2 border-black rounded-none data-[state=active]:bg-black data-[state=active]:text-white font-bold uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] data-[state=active]:shadow-none data-[state=active]:translate-x-[2px] data-[state=active]:translate-y-[2px] transition-all"
+            >
+              Menu
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="orders">
         {orders.length === 0 ? (
           <div className="text-center py-20 opacity-50">
             <p className="text-2xl font-bold mb-2">NO ORDERS</p>
@@ -65,6 +84,12 @@ export default function Admin() {
             ))}
           </div>
         )}
+          </TabsContent>
+
+          <TabsContent value="menu">
+            <MenuManager />
+          </TabsContent>
+        </Tabs>
       </main>
     </div>
   );

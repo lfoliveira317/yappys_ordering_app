@@ -5,6 +5,7 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { OrderProvider } from "./contexts/OrderContext";
+import { MenuProvider } from "./contexts/MenuContext";
 import Home from "./pages/Home";
 import Admin from "./pages/Admin";
 
@@ -34,10 +35,12 @@ function App() {
         // switchable
       >
         <OrderProvider>
+        <MenuProvider>
         <TooltipProvider>
           <Toaster />
           <Router />
         </TooltipProvider>
+        </MenuProvider>
         </OrderProvider>
       </ThemeProvider>
     </ErrorBoundary>

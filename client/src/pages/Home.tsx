@@ -2,45 +2,17 @@ import { MenuCard } from "@/components/MenuCard";
 import { CustomizeDialog } from "@/components/CustomizeDialog";
 import { useState } from "react";
 import { useOrders } from "@/contexts/OrderContext";
+import { useMenu } from "@/contexts/MenuContext";
 import { toast } from "sonner";
 
-// Mock Data for MVP
-const MENU_ITEMS = [
-  {
-    id: 1,
-    name: "The Yappy Brew",
-    description: "Our signature house blend. Strong, nutty, and wakes you up faster than a bark.",
-    price: 4,
-    isPopular: true
-  },
-  {
-    id: 2,
-    name: "Zoomie Latte",
-    description: "Espresso with steamed oat milk. Guaranteed to give you the zoomies.",
-    price: 6,
-    isPopular: false
-  },
-  {
-    id: 3,
-    name: "Puppaccino (Human)",
-    description: "Vanilla bean frappe with whipped cream. Sweet, cold, and delicious.",
-    price: 7,
-    isPopular: true
-  },
-  {
-    id: 4,
-    name: "Bark Roast (Dark)",
-    description: "Single-origin dark roast. Smoky, bold, and serious.",
-    price: 5,
-    isPopular: false
-  }
-];
+
 
 export default function Home() {
-  const [selectedItem, setSelectedItem] = useState<typeof MENU_ITEMS[0] | null>(null);
+  const { menuItems, isLoading } = useMenu();
+  const [selectedItem, setSelectedItem] = useState<typeof menuItems[0] | null>(null);
   const { addOrder } = useOrders();
 
-  const handleOrderClick = (item: typeof MENU_ITEMS[0]) => {
+  const handleOrderClick = (item: typeof menuItems[0]) => {
     setSelectedItem(item);
   };
 
@@ -86,7 +58,10 @@ export default function Home() {
         </div>
 
         <div className="space-y-8">
-          {MENU_ITEMS.map((item) => (
+          {isLoading ? (
+            <div className="text-center py-10 font-bold animate-pulse">LOADING MENU...</div>
+          ) : (
+            menuItems.map((item) => (
             <MenuCard
               key={item.id}
               name={item.name}
@@ -95,7 +70,7 @@ export default function Home() {
               isPopular={item.isPopular}
               onOrder={() => handleOrderClick(item)}
             />
-          ))}
+          )))}
 
         {selectedItem && (
           <CustomizeDialog
